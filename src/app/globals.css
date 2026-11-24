@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+/*
+ * Theme colours, from the Gridvanta design system ("Basalt, Volt & Ember"). The page follows the
+ * visitor's system setting until they pick a theme with the toggle, which sets data-theme on
+ * <html>. Light mode is the warm paper palette with deeper volt text. The "night" colours are for
+ * the cinematic sections that stay dark in both themes (hero, technology, demo, footer).
+ */
+:root {
+  --bg: #f6f4ea;
+  --bg2: #edeadc;
+  --panel: #ffffff;
+  --line: #d8d4c0;
+  --text: #141a16;
+  --mut: #56625a;
+  --acc: #8a5e00;
+  --volt: #e9b824;
+  --ember: #d9481c;
+  --geo: #12915b;
+  --ink: #1a1400;
+  --nav: rgb(13 18 16 / 0.78);
+  --night: #0b100e;
+  --night-2: #111815;
+  --night-panel: #141b17;
+  --night-line: #232e28;
+  --night-text: #e9ece4;
+  --night-mut: #8e9b93;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d1210;
+  --bg2: #111815;
+  --panel: #141b17;
+  --line: #232e28;
+  --text: #e9ece4;
+  --mut: #8e9b93;
+  --acc: #e9b824;
+  --ember: #e5673f;
+  --geo: #4cc38a;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1210;
+    --bg2: #111815;
+    --panel: #141b17;
+    --line: #232e28;
+    --text: #e9ece4;
+    --mut: #8e9b93;
+    --acc: #e9b824;
+    --ember: #e5673f;
+    --geo: #4cc38a;
+    color-scheme: dark;
+  }
+}
+
+/* The night sections always use the dark values, whatever the theme. */
+.night {
+  --bg: var(--night);
+  --bg2: var(--night-2);
+  --panel: var(--night-panel);
+  --line: var(--night-line);
+  --text: var(--night-text);
+  --mut: var(--night-mut);
+  --acc: #e9b824;
+  --ember: #e5673f;
+  --geo: #4cc38a;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--text);
+}
+
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-mut: var(--mut);
+  --color-acc: var(--acc);
+  --color-volt: var(--volt);
+  --color-ember: var(--ember);
+  --color-geo: var(--geo);
+  --color-ink: var(--ink);
+  --color-nav: var(--nav);
+  --color-night: var(--night);
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-unbounded), "Arial Black", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@theme {
+  --animate-ping-soft: ping-soft 2.4s ease-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes ping-soft {
+    0% {
+      transform: scale(0.6);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-bg font-sans text-[17px] leading-[1.6] text-text antialiased transition-colors duration-300;
+  }
+  ::selection {
+    @apply bg-volt text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-volt;
+  }
+}
+
+/* Reveal on scroll: elements with data-reveal fade up when RevealObserver marks them shown. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+  .js [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Hero copy rises in on load. */
+  .hero-in > * {
+    animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  /* The headline is the largest paint: it moves but never starts invisible. */
+  .hero-in > h1 {
+    animation-name: rise-in-place;
+  }
+  .hero-in > *:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .hero-in > *:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+  .hero-in > *:nth-child(4) {
+    animation-delay: 0.36s;
+  }
+  .hero-in > *:nth-child(5) {
+    animation-delay: 0.48s;
+  }
+
+  /* The processing pipeline: each stage lights up in turn. */
+  .pipe-node {
+    animation: lit 7s infinite;
+    animation-delay: calc(var(--i) * 1s);
+  }
+  .pipe-flow {
+    animation: flow 7s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes rise-in-place {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+@keyframes lit {
+  0%,
+  13% {
+    border-color: var(--volt);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--volt) 18%, transparent);
+    color: var(--text);
+  }
+  15%,
+  100% {
+    border-color: var(--line);
+    box-shadow: none;
+  }
+}
+
+@keyframes flow {
+  from {
+    left: 0%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ---------- The inspection console scene (ported from the original page) ---------- */
+.gv-scene {
+  position: relative;
+  min-height: 320px;
+  background: #101a15;
+  transition: background 0.4s;
+}
+.gv-scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gv-scene .t {
+  fill: none;
+  stroke: #9db0a3;
+  stroke-width: 2;
+  transition:
+    stroke 0.4s,
+    opacity 0.4s;
+}
+.gv-scene .w {
+  stroke-width: 1.5;
+}
+.gv-scene .veg {
+  fill: #2f5b3f;
+  transition: fill 0.4s;
+}
+.gv-scene .gr {
+  fill: #16221b;
+  transition: fill 0.4s;
+}
+.gv-scene .hot {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.gv-scene .cpo {
+  display: none;
+}
+.gv-scene.th {
+  background: #2a1511;
+}
+.gv-scene.th .t {
+  stroke: #ffb59e;
+  opacity: 0.55;
+}
+.gv-scene.th .hot {
+  opacity: 1;
+}
+.gv-scene.th .veg {
+  fill: #43241a;
+}
+.gv-scene.th .gr {
+  fill: #2e1a15;
+}
+.gv-scene.cp .cpo {
+  display: block;
+}
+.gv-scene .bb {
+  opacity: 0;
+  transition: opacity 0.35s;
+  cursor: pointer;
+}
+.gv-scene .bb.on {
+  opacity: 1;
+}
+.gv-scene .bb rect {
+  fill: rgb(0 0 0 / 0.04);
+  stroke-width: 1.6;
+}
+.gv-scene .bb.h rect {
+  stroke: #e5673f;
+}
+.gv-scene .bb.m rect {
+  stroke: #e9b824;
+}
+.gv-scene .bb.l rect {
+  stroke: #4cc38a;
+}
+.gv-scene .bb.sel rect {
+  stroke-width: 3;
+}
+.gv-scene .bb text {
+  font:
+    500 9px var(--font-jetbrains),
+    monospace;
+  fill: #f2f2ea;
+  paint-order: stroke;
+  stroke: #0d1210;
+  stroke-width: 3px;
+}
+.gv-thumb {
+  width: 96px;
+  height: auto;
+  flex: none;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% 0;
+  }
+}
