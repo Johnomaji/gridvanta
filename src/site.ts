@@ -15,7 +15,6 @@ export const site = {
   title: "Gridvanta | AI Inspection for Power, Pipelines & Geothermal",
   description:
     "Gridvanta turns drone and sensor footage of power lines, pipelines and geothermal sites into a ranked list of what to fix first, and trains new inspectors in VR on real defects.",
-  email: "hello@gridvanta.com",
   phone: "+234 816 835 0254",
   phoneHref: "tel:+2348168350254",
   address: "3 Agede Street, Port Harcourt 500262, Nigeria",
@@ -33,7 +32,6 @@ const jsonLd = {
       url: site.url,
       logo: `${site.url}/icon-512.png`,
       description: site.description,
-      email: site.email,
       telephone: site.phone,
       address: {
         "@type": "PostalAddress",

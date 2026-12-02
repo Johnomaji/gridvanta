@@ -4,12 +4,6 @@ import { ContactForm } from "./ContactForm";
 
 export function Contact() {
   const details = [
-    [
-      "Email",
-      <a key="e" href={`mailto:${site.email}`} className="hover:text-acc">
-        {site.email}
-      </a>,
-    ],
     ["Address", site.address],
     [
       "Phone",
@@ -18,6 +12,7 @@ export function Contact() {
       </a>,
     ],
     ["Focus", "Pilots · Partnerships · Investors"],
+    ["Reply time", "Within two working days"],
   ] as const;
 
   return (
