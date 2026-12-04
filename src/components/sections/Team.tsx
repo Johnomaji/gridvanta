@@ -1,4 +1,7 @@
 import Image from "next/image";
+import cynthiaUbaPhoto from "../../../public/team/cynthia-uba.jpg";
+import obedAbojePhoto from "../../../public/team/obed-aboje.jpg";
+import paulOkpePhoto from "../../../public/team/paul-okpe.jpg";
 import { Container, Eyebrow, Heading, reveal } from "../ui";
 import { TeamCarousel } from "./TeamCarousel";
 
@@ -7,19 +10,21 @@ const team = [
     name: "Cynthia Uba",
     role: "Founder & CEO",
     text: "Company vision, partnerships and pilot relationships.",
-    photo: "/team/cynthia-uba.jpg",
+    photo: cynthiaUbaPhoto,
     initials: "CU",
   },
   {
     name: "Obed Aboje",
     role: "CTO & Lead Developer",
     text: "Computer-vision models, edge deployment and engineering.",
+    photo: obedAbojePhoto,
     initials: "OA",
   },
   {
     name: "Paul Okpe",
     role: "Head of Product & Operations",
     text: "Product roadmap, pilot delivery and day-to-day operations.",
+    photo: paulOkpePhoto,
     initials: "PO",
   },
 ];
