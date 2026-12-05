@@ -9,10 +9,10 @@ export function Hero() {
       className="night relative isolate flex min-h-[100svh] items-end overflow-hidden"
     >
       <FilmVideo
-        src="/video/gridvanta-inspection.mp4"
-        poster="/video/gridvanta-inspection-poster.webp"
-        label="A drone flies a transmission corridor while Gridvanta flags a cracked insulator, a hot joint, vegetation and corrosion, then ranks them by severity."
-        className="absolute inset-0 -z-20 size-full object-cover object-[66%_50%]"
+        src="/video/gridvanta-corridor.mp4"
+        poster="/video/gridvanta-corridor-poster.webp"
+        label="An inspection drone holds beside a high-voltage tower on a transmission line crossing open savanna at dawn."
+        className="absolute inset-0 -z-20 size-full object-cover object-center"
       />
       <div
         aria-hidden="true"

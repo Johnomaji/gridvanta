@@ -62,7 +62,7 @@ export const viewport: Viewport = {
 const headScript = `document.documentElement.classList.add("js");try{var t=localStorage.getItem("gridvanta-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  preload("/video/gridvanta-inspection-poster.webp", { as: "image", fetchPriority: "high" });
+  preload("/video/gridvanta-corridor-poster.webp", { as: "image", fetchPriority: "high" });
   return (
     <html
       lang="en"
