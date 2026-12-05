@@ -1,5 +1,5 @@
 import { GeoArt, PipelineArt, PowerArt } from "../SolutionArt";
-import { Container, Eyebrow, Heading, reveal } from "../ui";
+import { Container, reveal, Statement } from "../ui";
 import { SolutionTabs } from "./SolutionTabs";
 
 const items = [
@@ -37,12 +37,9 @@ const items = [
 
 export function Solutions() {
   return (
-    <section id="solutions" className="py-24 md:py-36">
+    <section id="solutions" className="bg-bg2 pt-28 pb-24 md:pt-40 md:pb-36">
+      <Statement eyebrow="03 — Use cases" title="One engine, three kinds of asset" />
       <Container>
-        <div {...reveal()}>
-          <Eyebrow>03 — Use cases</Eyebrow>
-          <Heading className="max-w-[16ch]">One engine, three kinds of asset</Heading>
-        </div>
         <div {...reveal(120)}>
           <SolutionTabs items={items} />
         </div>

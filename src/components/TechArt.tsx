@@ -31,7 +31,7 @@ export function VisionArt() {
       <text
         x="140"
         y="134"
-        fontFamily="var(--font-jetbrains)"
+        fontFamily="var(--font-roboto-mono)"
         fontSize="11"
         fill="#0d1210"
         fontWeight="700"
@@ -68,7 +68,7 @@ export function PriorityArt() {
           <text
             x="24"
             y="29"
-            fontFamily="var(--font-jetbrains)"
+            fontFamily="var(--font-roboto-mono)"
             fontSize="10"
             fontWeight="700"
             fill="#0d1210"
@@ -89,7 +89,7 @@ export function PriorityArt() {
             x="300"
             y="30"
             textAnchor="end"
-            fontFamily="var(--font-jetbrains)"
+            fontFamily="var(--font-roboto-mono)"
             fontSize="13"
             fill="#E9ECE4"
           >

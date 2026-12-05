@@ -6,7 +6,7 @@ import { cx } from "../ui";
 export type ProblemCard = { title: string; text: string; art: ReactNode };
 
 /**
- * A row of tall picture cards, as on skydio.com's industry row: the chosen card widens and shows
+ * A row of tall picture cards, as on geckorobotics.com's industries row: the chosen card widens and shows
  * its text. On phones they simply stack, all open.
  */
 export function ProblemCards({ cards }: { cards: ProblemCard[] }) {
@@ -22,7 +22,7 @@ export function ProblemCards({ cards }: { cards: ProblemCard[] }) {
             data-reveal=""
             style={{ "--delay": `${i * 90}ms` } as CSSProperties}
             className={cx(
-              "night group relative isolate flex min-h-[420px] flex-col overflow-hidden rounded-[22px] transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] md:min-h-0 md:basis-0",
+              "night group relative isolate flex min-h-[420px] flex-col overflow-hidden transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] md:min-h-0 md:basis-0",
               on ? "md:grow-[2.6]" : "md:grow",
             )}
           >
@@ -30,7 +30,7 @@ export function ProblemCards({ cards }: { cards: ProblemCard[] }) {
               {card.art}
             </div>
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-            <h3 className="m-4 self-start rounded-full bg-white/12 px-4 py-2 text-[15px] font-semibold text-white backdrop-blur-md">
+            <h3 className="m-5 self-start border border-white/40 bg-black/30 px-3 py-2 font-mono text-[12px] tracking-[0.14em] text-white uppercase backdrop-blur-md">
               <button
                 type="button"
                 onClick={() => setActive(i)}

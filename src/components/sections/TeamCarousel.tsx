@@ -31,7 +31,7 @@ export function TeamCarousel({ children }: { children: ReactNode }) {
   };
 
   const btn =
-    "grid size-12 place-items-center rounded-full border border-line transition-colors hover:border-text disabled:opacity-35 disabled:hover:border-line";
+    "grid size-12 place-items-center border border-line transition-colors hover:border-text disabled:opacity-35 disabled:hover:border-line";
 
   return (
     <>

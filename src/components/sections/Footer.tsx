@@ -14,7 +14,7 @@ export function Footer({ base = "" }: { base?: string }) {
               <a
                 key={id}
                 href={`${base}#${id}`}
-                className="inline-block py-1 text-mut transition-colors hover:text-text"
+                className="inline-block py-1 font-mono text-[12px] tracking-[0.16em] text-mut uppercase transition-colors hover:text-text"
               >
                 {label}
               </a>
@@ -23,11 +23,11 @@ export function Footer({ base = "" }: { base?: string }) {
         </div>
         <p
           aria-hidden="true"
-          className="mt-10 font-display text-[clamp(44px,10.4vw,150px)] leading-[0.8] tracking-[-0.04em] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgb(233_236_228/0.28)]"
+          className="mt-10 font-display text-[clamp(44px,10.4vw,150px)] leading-[0.8] tracking-[-0.04em] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgb(242_238_230/0.25)]"
         >
           GRIDVANTA
         </p>
-        <div className="flex flex-wrap justify-between gap-4 py-8 text-[14px] text-mut">
+        <div className="flex flex-wrap justify-between gap-4 border-t border-line py-8 font-mono text-[11px] tracking-[0.14em] text-mut uppercase">
           <span>© 2026 Gridvanta. All rights reserved.</span>
           <span>
             <Link

@@ -257,7 +257,13 @@ export function Console() {
             <circle className="veg" cx="395" cy="166" r="32" />
             <g className="cpo">
               <circle cx="395" cy="172" r="24" fill="none" stroke="#E9B824" strokeDasharray="4 4" />
-              <text x="432" y="152" fontSize="10" fontFamily="var(--font-jetbrains)" fill="#E9B824">
+              <text
+                x="432"
+                y="152"
+                fontSize="10"
+                fontFamily="var(--font-roboto-mono)"
+                fill="#E9B824"
+              >
                 JUN → NOV: +0.9 m
               </text>
             </g>

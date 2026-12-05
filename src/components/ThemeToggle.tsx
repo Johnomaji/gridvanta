@@ -45,7 +45,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label={theme ? `Switch to ${next} theme` : "Switch theme"}
       className={cx(
-        "grid size-11 flex-none cursor-pointer place-items-center rounded-full text-text transition-colors hover:bg-bg2",
+        "grid size-11 flex-none cursor-pointer place-items-center text-text transition-colors hover:bg-bg2",
         className,
       )}
     >

@@ -63,7 +63,7 @@ export function PowerArt() {
       />
       <circle cx="344" cy="104" r="5" fill="#E5673F" />
       <path d="M30 290h360" stroke="#232E28" strokeWidth="2" />
-      <g fontFamily="var(--font-jetbrains)" fontSize="10" fill="#E9ECE4">
+      <g fontFamily="var(--font-roboto-mono)" fontSize="10" fill="#E9ECE4">
         <rect x="24" y="22" width="150" height="26" rx="6" fill="#111815" stroke="#232E28" />
         <text x="36" y="39">
           CRACK · SEV 0.87
@@ -121,7 +121,7 @@ export function PipelineArt() {
       <text
         x="136"
         y="190"
-        fontFamily="var(--font-jetbrains)"
+        fontFamily="var(--font-roboto-mono)"
         fontSize="10"
         fontWeight="700"
         fill="#0d1210"
@@ -129,7 +129,7 @@ export function PipelineArt() {
         COATING LOSS 0.71
       </text>
       <path d="M300 120l40-20 40 14" fill="none" stroke="#4CC38A" strokeDasharray="4 4" />
-      <text x="282" y="96" fontFamily="var(--font-jetbrains)" fontSize="10" fill="#4CC38A">
+      <text x="282" y="96" fontFamily="var(--font-roboto-mono)" fontSize="10" fill="#4CC38A">
         RIGHT-OF-WAY · CLEAR
       </text>
       <rect x="20" y="30" width="2" height="280" fill="#E9B824" opacity=".7">
@@ -182,7 +182,7 @@ export function GeoArt() {
       <text
         x="204"
         y="174"
-        fontFamily="var(--font-jetbrains)"
+        fontFamily="var(--font-roboto-mono)"
         fontSize="10"
         fontWeight="700"
         fill="#0d1210"

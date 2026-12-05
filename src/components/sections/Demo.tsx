@@ -3,7 +3,7 @@ import { Container, Eyebrow, Heading, Lead, reveal } from "../ui";
 
 export function Demo() {
   return (
-    <section id="demo" className="night py-24 md:py-36">
+    <section id="demo" className="night border-t border-line py-24 md:py-36">
       <Container>
         <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end" {...reveal()}>
           <div>

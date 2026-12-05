@@ -1,5 +1,5 @@
 import { LateArt, ReviewArt, ScaleArt, SkillsArt } from "../ProblemArt";
-import { Container, Eyebrow, Heading, Lead, reveal } from "../ui";
+import { Container, reveal, Statement } from "../ui";
 import { ProblemCards } from "./ProblemCards";
 
 const cards = [
@@ -48,29 +48,27 @@ const rows = [
 
 export function Problem() {
   return (
-    <section id="problem" className="py-24 md:py-36">
+    <section id="problem" className="pt-28 pb-24 md:pt-40 md:pb-36">
+      <Statement
+        eyebrow="01 — The problem & the solution"
+        title="Inspection doesn’t scale. Faults do."
+        lead="Energy networks span thousands of kilometres, yet condition data still depends on people reviewing images by hand. That gap is where outages, fires and leaks begin."
+        action={{ href: "#demo", label: "See the console ↗" }}
+      />
       <Container>
-        <div className="mx-auto max-w-[900px] text-center" {...reveal()}>
-          <Eyebrow>01 — The problem &amp; the solution</Eyebrow>
-          <Heading>Inspection doesn’t scale. Faults do.</Heading>
-          <Lead className="mx-auto">
-            Energy networks span thousands of kilometres, yet condition data still depends on people
-            reviewing images by hand. That gap is where outages, fires and leaks begin.
-          </Lead>
-        </div>
         <ProblemCards cards={cards} />
 
         <div className="mt-24 md:mt-32" {...reveal()}>
           <table className="w-full border-collapse text-left max-md:block">
             <thead className="max-md:sr-only">
               <tr className="font-mono text-[12px] tracking-[0.16em] text-mut uppercase">
-                <th scope="col" className="w-[22%] pb-5 font-medium">
+                <th scope="col" className="w-[22%] pb-5 font-normal">
                   Step
                 </th>
-                <th scope="col" className="w-[34%] pb-5 font-medium">
+                <th scope="col" className="w-[34%] pb-5 font-normal">
                   Today
                 </th>
-                <th scope="col" className="pb-5 font-medium text-acc">
+                <th scope="col" className="pb-5 font-normal text-text">
                   With Gridvanta
                 </th>
               </tr>
@@ -79,15 +77,15 @@ export function Problem() {
               {rows.map(([step, today, withG]) => (
                 <tr
                   key={step}
-                  className="border-t border-line max-md:grid max-md:gap-3 max-md:rounded-2xl max-md:border max-md:bg-panel max-md:p-5"
+                  className="border-t border-line max-md:grid max-md:gap-3 max-md:border max-md:bg-panel max-md:p-5"
                 >
                   <th
                     scope="row"
-                    className="py-5 pr-6 align-top font-display text-[15px] tracking-normal max-md:p-0"
+                    className="py-6 pr-6 align-top font-mono text-[13px] font-medium tracking-[0.1em] uppercase max-md:p-0"
                   >
                     {step}
                   </th>
-                  <td className="py-5 pr-6 align-top text-mut max-md:p-0">
+                  <td className="py-6 pr-6 align-top text-mut max-md:p-0">
                     <span
                       aria-hidden="true"
                       className="mb-1 block font-mono text-[11px] tracking-[0.14em] uppercase md:hidden"
@@ -96,9 +94,9 @@ export function Problem() {
                     </span>
                     {today}
                   </td>
-                  <td className="py-5 align-top max-md:p-0">
+                  <td className="py-6 align-top max-md:p-0">
                     <span
-                      className="mr-2.5 inline-block size-2 -translate-y-px rounded-full bg-volt"
+                      className="mr-3 inline-block size-[7px] -translate-y-px bg-volt"
                       aria-hidden="true"
                     />
                     {withG}

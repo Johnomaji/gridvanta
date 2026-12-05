@@ -1,7 +1,7 @@
 import { FilmVideo } from "../FilmVideo";
-import { Chip, Container } from "../ui";
+import { Button, Chip, Container } from "../ui";
 
-/** Full-bleed film with the headline set low on the left, as on skydio.com. */
+/** Full-bleed film with an uppercase headline set low on the left, as on geckorobotics.com. */
 export function Hero() {
   return (
     <section
@@ -16,47 +16,45 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(7_11_9/0.9)_0%,rgb(7_11_9/0.55)_42%,transparent_70%),linear-gradient(0deg,rgb(7_11_9/0.95)_0%,rgb(7_11_9/0.2)_45%,transparent_70%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(12_10_8/0.82)_0%,rgb(12_10_8/0.4)_45%,transparent_72%),linear-gradient(0deg,rgb(12_10_8/0.94)_0%,rgb(12_10_8/0.15)_50%,transparent_75%)]"
       />
-      <Container className="hero-in pt-40 pb-14 md:pb-20">
-        <p className="mb-6 font-mono text-[12px] tracking-[0.22em] text-volt uppercase">
+      <Container className="hero-in pt-40 pb-12 md:pb-16">
+        <p className="mb-7 flex items-center gap-3 font-mono text-[12px] tracking-[0.18em] text-[#f2eee6] uppercase">
+          <span aria-hidden="true" className="size-[7px] bg-volt" />
           AI inspection for critical energy assets
         </p>
-        <h1 className="max-w-[min(12.5ch,66vw)] font-display text-[clamp(40px,6.2vw,96px)] leading-[0.98] tracking-[-0.035em] text-white">
-          Find the fault{" "}
-          <em className="bg-[linear-gradient(90deg,#e9b824,#e5673f,#e9b824)] bg-[length:200%_100%] bg-clip-text text-transparent not-italic motion-safe:animate-[shine_6s_linear_infinite]">
-            before
-          </em>{" "}
-          it becomes the outage.
+        <h1 className="max-w-[min(15ch,78vw)] font-display text-[clamp(40px,6vw,92px)] leading-[0.94] tracking-[-0.03em] text-[#f2eee6] uppercase">
+          Find the fault <em className="text-volt not-italic">before</em> it becomes the outage.
         </h1>
-        <p className="mt-7 max-w-[54ch] text-[clamp(17px,1.4vw,21px)] leading-[1.5] text-white/78">
-          Gridvanta turns drone and sensor footage of power lines, pipelines and geothermal sites
-          into a ranked list of what to fix first, and trains new inspectors in VR on real defects.
-        </p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <a
-            href="#demo"
-            className="inline-flex min-h-13 items-center rounded-full bg-white px-7 text-[16px] font-semibold text-[#0d1210] transition-colors hover:bg-volt"
-          >
-            See the console ↗
-          </a>
-          <a
-            href="#technology"
-            className="group inline-flex min-h-13 items-center gap-3 rounded-full border border-white/35 pr-7 pl-2 text-[16px] font-semibold text-white transition-colors hover:border-white"
-          >
-            <span className="grid size-9 place-items-center rounded-full bg-white/12 transition-colors group-hover:bg-volt group-hover:text-ink">
-              <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
+        <div className="mt-10 grid gap-8 border-t border-[#f2eee6]/20 pt-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+          <p className="max-w-[54ch] text-[clamp(16px,1.3vw,19px)] leading-[1.55] text-[#c9c2b6]">
+            Gridvanta turns drone and sensor footage of power lines, pipelines and geothermal sites
+            into a ranked list of what to fix first, and trains new inspectors in VR on real
+            defects.
+          </p>
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <Button href="#demo" variant="light">
+              See the console ↗
+            </Button>
+            <Button href="#technology" variant="ghost" className="text-[#f2eee6]">
+              <svg viewBox="0 0 16 16" className="size-3" aria-hidden="true">
                 <path d="M5 3.5v9l7-4.5z" fill="currentColor" />
               </svg>
-            </span>
-            How it works
-          </a>
+              How it works
+            </Button>
+          </div>
         </div>
-        <div className="mt-12 flex flex-wrap gap-2 border-t border-white/12 pt-6">
-          <Chip tone="v">Computer vision</Chip>
-          <Chip tone="e">Thermal analysis</Chip>
-          <Chip tone="g">Predictive maintenance</Chip>
-          <Chip className="text-white/70">VR training</Chip>
+        <div className="mt-8 flex flex-wrap gap-2">
+          <Chip tone="v" className="text-[#f2eee6]">
+            Computer vision
+          </Chip>
+          <Chip tone="e" className="text-[#f2eee6]">
+            Thermal analysis
+          </Chip>
+          <Chip tone="g" className="text-[#f2eee6]">
+            Predictive maintenance
+          </Chip>
+          <Chip className="text-[#f2eee6]/75">VR training</Chip>
         </div>
       </Container>
     </section>

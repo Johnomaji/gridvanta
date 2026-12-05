@@ -5,24 +5,17 @@ import { RevealObserver } from "@/components/RevealObserver";
 import { jsonLdHtml, site } from "@/site";
 import "./globals.css";
 
-const unbounded = localFont({
-  src: "../fonts/unbounded-latin-wght-normal.woff2",
-  variable: "--font-unbounded",
-  weight: "200 900",
+const interTight = localFont({
+  src: "../fonts/inter-tight-latin-wght-normal.woff2",
+  variable: "--font-inter-tight",
+  weight: "100 900",
   display: "swap",
 });
 
-const dmSans = localFont({
-  src: "../fonts/dm-sans-latin-wght-normal.woff2",
-  variable: "--font-dm-sans",
-  weight: "100 1000",
-  display: "swap",
-});
-
-const jetbrains = localFont({
-  src: "../fonts/jetbrains-mono-latin-wght-normal.woff2",
-  variable: "--font-jetbrains",
-  weight: "100 800",
+const robotoMono = localFont({
+  src: "../fonts/roboto-mono-latin-wght-normal.woff2",
+  variable: "--font-roboto-mono",
+  weight: "100 700",
   display: "swap",
 });
 
@@ -73,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${unbounded.variable} ${dmSans.variable} ${jetbrains.variable}`}
+      className={`${interTight.variable} ${robotoMono.variable}`}
       suppressHydrationWarning
     >
       <head>

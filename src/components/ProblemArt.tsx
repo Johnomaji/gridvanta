@@ -131,7 +131,7 @@ export function LateArt() {
         className="origin-center [transform-box:fill-box] motion-safe:animate-[pulse_3s_ease-in-out_infinite]"
       />
       <g transform="translate(0 -150)">
-        <g fontFamily="var(--font-jetbrains)" fontSize="12" fill="#8E9B93" letterSpacing="1.5">
+        <g fontFamily="var(--font-roboto-mono)" fontSize="12" fill="#8E9B93" letterSpacing="1.5">
           <text x="40" y="460">
             JAN
           </text>
@@ -157,7 +157,7 @@ export function LateArt() {
         ].map(([x, y]) => (
           <circle key={x} cx={x} cy={y} r="6" fill="#E5673F" />
         ))}
-        <text x="250" y="288" fill="#E9B824" fontFamily="var(--font-jetbrains)" fontSize="13">
+        <text x="250" y="288" fill="#E9B824" fontFamily="var(--font-roboto-mono)" fontSize="13">
           +34 °C
         </text>
       </g>

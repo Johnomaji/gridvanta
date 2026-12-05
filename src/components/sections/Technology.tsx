@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { PriorityArt, TwinArt, VisionArt } from "../TechArt";
-import { Chip, Container, Eyebrow, Heading, Lead, reveal } from "../ui";
+import { Chip, Container, reveal, Statement } from "../ui";
 import { TechCards } from "./TechCards";
 
 const cards = [
@@ -112,17 +112,14 @@ const details = [
 
 export function Technology() {
   return (
-    <section id="technology" className="night py-24 md:py-36">
+    <section id="technology" className="night pt-28 pb-24 md:pt-40 md:pb-36">
+      <Statement
+        eyebrow="02 — Technology"
+        title="The intelligence behind every flight"
+        lead="Three systems work together so inspection teams review dozens of findings, not thousands of photos."
+        action={{ href: "#contact", label: "Request a pilot ↗" }}
+      />
       <Container>
-        <div className="mx-auto max-w-[900px] text-center" {...reveal()}>
-          <Eyebrow>02 — Technology</Eyebrow>
-          <Heading>The intelligence behind every flight</Heading>
-          <Lead className="mx-auto">
-            Three systems work together so inspection teams review dozens of findings, not thousands
-            of photos.
-          </Lead>
-        </div>
-
         <TechCards cards={cards} />
 
         <div className="mt-28 md:mt-40" {...reveal()}>
@@ -134,16 +131,16 @@ export function Technology() {
               aria-hidden="true"
               className="absolute top-1/2 right-[7%] left-[7%] hidden h-px bg-line lg:block"
             >
-              <span className="pipe-flow absolute -top-[3px] size-[7px] rounded-full bg-volt shadow-[0_0_14px_4px_rgb(233_184_36/0.5)]" />
+              <span className="pipe-flow absolute -top-[3px] size-[7px] bg-volt shadow-[0_0_14px_4px_rgb(233_184_36/0.5)]" />
             </div>
             <ol className="relative grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
               {stages.map(([name, text], i) => (
                 <li
                   key={name}
                   style={{ "--i": i } as CSSProperties}
-                  className="pipe-node rounded-2xl border border-line bg-panel px-4 py-5 text-[14px] leading-[1.45] text-mut"
+                  className="pipe-node border border-line bg-panel px-4 py-5 text-[14px] leading-[1.45] text-mut"
                 >
-                  <b className="mb-2 block font-mono text-[11px] font-medium tracking-[0.14em] text-acc uppercase">
+                  <b className="mb-2 block font-mono text-[11px] font-medium tracking-[0.14em] text-volt uppercase">
                     {name}
                   </b>
                   {text}
@@ -163,7 +160,7 @@ export function Technology() {
               <p className="mb-4 font-mono text-[12px] text-volt">
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <h3 className="font-display text-[19px] tracking-[-0.01em]">{title}</h3>
+              <h3 className="font-display text-[22px] tracking-[-0.02em]">{title}</h3>
               <p className="mt-3 text-mut">{text}</p>
             </div>
           ))}
@@ -171,7 +168,7 @@ export function Technology() {
 
         <div
           {...reveal()}
-          className="mt-16 grid gap-8 rounded-[28px] border border-line bg-[radial-gradient(80%_120%_at_100%_0%,rgb(233_184_36/0.14),transparent_60%)] bg-panel p-8 md:grid-cols-[1fr_1.2fr] md:p-12"
+          className="mt-16 grid gap-8 border border-line bg-panel p-8 md:grid-cols-[1fr_1.2fr] md:p-12"
         >
           <div>
             <h3 className="font-display text-[clamp(22px,2.4vw,34px)] tracking-[-0.02em]">

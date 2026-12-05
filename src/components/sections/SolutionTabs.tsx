@@ -47,7 +47,7 @@ export function SolutionTabs({ items }: { items: Solution[] }) {
               setAuto(false);
             }}
             className={cx(
-              "relative overflow-hidden rounded-2xl border px-5 py-4 text-left font-display text-[15px] tracking-[-0.01em] transition-colors",
+              "relative overflow-hidden border px-5 py-5 text-left font-mono text-[12px] font-medium tracking-[0.14em] uppercase transition-colors",
               i === current
                 ? "border-text bg-text text-bg"
                 : "border-line text-mut hover:text-text",
@@ -75,7 +75,7 @@ export function SolutionTabs({ items }: { items: Solution[] }) {
               aria-labelledby={`sol-tab-${i}`}
               inert={!on}
               className={cx(
-                "night col-start-1 row-start-1 grid overflow-hidden rounded-[28px] transition-opacity duration-500 md:grid-cols-[0.9fr_1.1fr]",
+                "night col-start-1 row-start-1 grid overflow-hidden transition-opacity duration-500 md:grid-cols-[0.9fr_1.1fr]",
                 on ? "opacity-100" : "pointer-events-none opacity-0",
               )}
             >
@@ -87,7 +87,7 @@ export function SolutionTabs({ items }: { items: Solution[] }) {
                 <ul className="mt-8 grid gap-3">
                   {item.points.map((p) => (
                     <li key={p} className="flex items-center gap-3 border-t border-line pt-3">
-                      <span aria-hidden="true" className="size-2 flex-none rounded-full bg-volt" />
+                      <span aria-hidden="true" className="size-[7px] flex-none bg-volt" />
                       {p}
                     </li>
                   ))}

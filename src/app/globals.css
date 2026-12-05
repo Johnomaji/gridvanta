@@ -1,41 +1,41 @@
 @import "tailwindcss";
 
 /*
- * Theme colours, from the Gridvanta design system ("Basalt, Volt & Ember"). The page follows the
- * visitor's system setting until they pick a theme with the toggle, which sets data-theme on
- * <html>. Light mode is the warm paper palette with deeper volt text. The "night" colours are for
- * the cinematic sections that stay dark in both themes (hero, technology, demo, footer).
+ * Theme colours, in the manner of geckorobotics.com: warm near-black, cream and white, with volt
+ * kept for small signals only. The page follows the visitor's system setting until they pick a
+ * theme with the toggle, which sets data-theme on <html>. The "night" colours are for the
+ * cinematic sections that stay dark in both themes (hero, technology, demo, footer).
  */
 :root {
-  --bg: #f6f4ea;
-  --bg2: #edeadc;
-  --panel: #ffffff;
-  --line: #d8d4c0;
-  --text: #141a16;
-  --mut: #56625a;
-  --acc: #8a5e00;
+  --bg: #ffffff;
+  --bg2: #f1ece2;
+  --panel: #f7f4ee;
+  --line: #e2dbcf;
+  --text: #1b1611;
+  --mut: #4a433b;
+  --acc: #1b1611;
   --volt: #e9b824;
   --ember: #d9481c;
   --geo: #12915b;
-  --ink: #1a1400;
-  --nav: rgb(13 18 16 / 0.78);
-  --night: #0b100e;
-  --night-2: #111815;
-  --night-panel: #141b17;
-  --night-line: #232e28;
-  --night-text: #e9ece4;
-  --night-mut: #8e9b93;
+  --ink: #1b1611;
+  --nav: rgb(12 10 8 / 0.82);
+  --night: #0c0a08;
+  --night-2: #15120e;
+  --night-panel: #15120e;
+  --night-line: #2b2620;
+  --night-text: #f2eee6;
+  --night-mut: #c9c2b6;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0d1210;
-  --bg2: #111815;
-  --panel: #141b17;
-  --line: #232e28;
-  --text: #e9ece4;
-  --mut: #8e9b93;
-  --acc: #e9b824;
+  --bg: #0c0a08;
+  --bg2: #15120e;
+  --panel: #15120e;
+  --line: #2b2620;
+  --text: #f2eee6;
+  --mut: #c9c2b6;
+  --acc: #f2eee6;
   --ember: #e5673f;
   --geo: #4cc38a;
   color-scheme: dark;
@@ -43,13 +43,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1210;
-    --bg2: #111815;
-    --panel: #141b17;
-    --line: #232e28;
-    --text: #e9ece4;
-    --mut: #8e9b93;
-    --acc: #e9b824;
+    --bg: #0c0a08;
+    --bg2: #15120e;
+    --panel: #15120e;
+    --line: #2b2620;
+    --text: #f2eee6;
+    --mut: #c9c2b6;
+    --acc: #f2eee6;
     --ember: #e5673f;
     --geo: #4cc38a;
     color-scheme: dark;
@@ -64,7 +64,7 @@
   --line: var(--night-line);
   --text: var(--night-text);
   --mut: var(--night-mut);
-  --acc: #e9b824;
+  --acc: var(--night-text);
   --ember: #e5673f;
   --geo: #4cc38a;
   color-scheme: dark;
@@ -98,9 +98,9 @@
   --color-nav: var(--nav);
   --color-night: var(--night);
 
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-unbounded), "Arial Black", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-inter-tight), "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
 }
 
 @theme {
@@ -126,8 +126,8 @@
 
 @utility font-display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 @layer base {
@@ -136,7 +136,7 @@
     scroll-padding-top: 96px;
   }
   body {
-    @apply bg-bg font-sans text-[17px] leading-[1.6] text-text antialiased transition-colors duration-300;
+    @apply bg-bg font-sans text-[17px] leading-[1.55] tracking-[0.01em] text-text antialiased transition-colors duration-300;
   }
   ::selection {
     @apply bg-volt text-ink;
@@ -337,7 +337,7 @@
 }
 .gv-scene .bb text {
   font:
-    500 9px var(--font-jetbrains),
+    500 9px var(--font-roboto-mono),
     monospace;
   fill: #f2f2ea;
   paint-order: stroke;

@@ -44,7 +44,7 @@ export function Team() {
               {...reveal(i * 100)}
               className="group w-[min(84vw,440px)] flex-none snap-start"
             >
-              <div className="night relative aspect-[4/5] overflow-hidden rounded-[24px]">
+              <div className="night relative aspect-[4/5] overflow-hidden">
                 {m.photo ? (
                   <Image
                     src={m.photo}
@@ -63,11 +63,11 @@ export function Team() {
                     </span>
                   </div>
                 )}
-                <span className="absolute top-4 left-4 rounded-full bg-black/45 px-3 py-1.5 font-mono text-[11px] tracking-[0.12em] text-white uppercase backdrop-blur-md">
+                <span className="absolute top-4 left-4 border border-white/30 bg-black/45 px-3 py-2 font-mono text-[11px] tracking-[0.14em] text-white uppercase backdrop-blur-md">
                   {m.role}
                 </span>
               </div>
-              <h3 className="mt-6 font-display text-[22px] tracking-[-0.01em]">{m.name}</h3>
+              <h3 className="mt-6 font-display text-[26px] tracking-[-0.025em]">{m.name}</h3>
               <p className="mt-2 text-mut">{m.text}</p>
             </article>
           ))}

@@ -32,7 +32,7 @@ export function Stack() {
 
         <div
           {...reveal(140)}
-          className="night relative isolate overflow-hidden rounded-[28px] border border-line p-8 md:p-12"
+          className="night relative isolate overflow-hidden border border-line p-8 md:p-12"
         >
           <svg
             aria-hidden="true"
@@ -57,7 +57,7 @@ export function Stack() {
             </g>
           </svg>
           <div className="mb-10 flex items-center justify-between gap-4">
-            <h3 className="font-display text-[clamp(22px,2.2vw,30px)] tracking-[-0.02em]">
+            <h3 className="font-display text-[clamp(24px,2.4vw,34px)] tracking-[-0.025em]">
               VR inspector trainer
             </h3>
             <svg viewBox="0 0 92 44" className="w-20 flex-none" aria-hidden="true">
@@ -81,7 +81,7 @@ export function Stack() {
               className="flex items-center justify-between gap-4 border-t border-line py-4"
             >
               <span>{label}</span>
-              <span className="text-right font-mono text-[12px] tracking-[0.08em] text-acc">
+              <span className="text-right font-mono text-[12px] tracking-[0.12em] text-volt">
                 {tag}
               </span>
             </div>
