@@ -2,16 +2,12 @@
  * Site-wide details, shared by the page, the metadata, robots.txt, the sitemap, the web app
  * manifest and the structured data.
  *
- * The address comes from NEXT_PUBLIC_SITE_URL when it is set (set it in Vercel once you have a
- * domain). Until then Vercel's own production address is used.
+ * The live address: Vercel redirects the bare domain to www, so www is the official one.
  */
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const site = {
   name: "Gridvanta",
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000"),
+  url: "https://www.gridvantahq.com",
   title: "Gridvanta | AI Inspection for Power, Pipelines & Geothermal",
   description:
     "Gridvanta turns drone and sensor footage of power lines, pipelines and geothermal sites into a ranked list of what to fix first, and trains new inspectors in VR on real defects.",
