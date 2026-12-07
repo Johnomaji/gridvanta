@@ -4,6 +4,7 @@ import obedAbojePhoto from "../../../public/team/obed-aboje.jpg";
 import paulOkpePhoto from "../../../public/team/paul-okpe.jpg";
 import { Container, Eyebrow, Heading, reveal } from "../ui";
 import { TeamCarousel } from "./TeamCarousel";
+import { LinkedInLink } from "../LinkedInLink";
 
 const team = [
   {
@@ -45,6 +46,7 @@ export function Team() {
               className="group w-[min(84vw,440px)] flex-none snap-start"
             >
               <div className="night relative aspect-[4/5] overflow-hidden">
+                <LinkedInLink name={m.name} className="absolute right-3 bottom-3" />
                 {m.photo ? (
                   <Image
                     src={m.photo}
